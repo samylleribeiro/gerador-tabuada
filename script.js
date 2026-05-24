@@ -39,6 +39,8 @@ function gerarTabuada(tipo) {
 
     // resultado na tela
     resultado.innerHTML = texto;
+    // Caixinha branca so quando tiver resultado
+    document.querySelector('.container-resultado').style.display = 'block';
 }
 function limpar(){
    document.getElementById('num').value = ""; 
@@ -46,7 +48,17 @@ function limpar(){
     resultado.innerHTML = "";
     document.body.style.backgroundColor = ""; 
     resultado.style.color = "";
+    document.querySelector('.container-resultado').style.display = 'none';  
 }
 function toggleDarkMode() {
+    // 1. liga e desliga o modo noturno
    document.body.classList.toggle("dark-mode");
+   // 2. Pega o botão lá no HTML pelo ID dele
+    let botao = document.getElementById("btn-noturno");   
+    // 3. Verifica se o body ESTÁ com o modo noturno ativado
+    if (document.body.classList.contains("dark-mode")) {
+        botao.innerText = "☀️"; //  o botão vira Sol
+    } else {
+        botao.innerText = "🌙"; // o botão vira Lua
+    }
 }
