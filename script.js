@@ -6,9 +6,17 @@ function gerarTabuada(tipo) {
     // verifica se o usuário digitou o numero
     if (isNaN(num)) {        
         resultado.innerText = "Por favor, digite o numero para gerar a tabuada! ❌";
-        document.body.style.backgroundColor = "#ffebee"; 
-        resultado.style.color = "#c62828";        
-        return; 
+       if (document.body.classList.contains("dark-mode")) {
+        document.body.style.backgroundColor = "#2d1a1a"; // Fundo vinho escuro
+        resultado.style.color = "#ff8a80"; // 🌟 Vermelho bem clarinho/pastel (perfeito para ler no escuro!)
+    } else {
+        document.body.style.backgroundColor = "#ffebee"; // Fundo rosa claro
+        resultado.style.color = "#c62828"; // Vermelho escuro
+    } 
+    
+    document.querySelector('.container-resultado').style.display = 'block';
+    document.getElementById('num').focus(); 
+    return;
     } 
 
     // voltando a cor padrão caso tenha dado erro
@@ -48,6 +56,7 @@ function limpar(){
     resultado.innerHTML = "";
     document.body.style.backgroundColor = ""; 
     resultado.style.color = "";
+    document.getElementById('num').focus(); 
     document.querySelector('.container-resultado').style.display = 'none';  
 }
 function toggleDarkMode() {
